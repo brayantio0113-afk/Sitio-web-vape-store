@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pre-Pedido - VAPE STORE</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <div class="logo"><img src="logo.jpg" width="20em" class="logo"> | VAPE STORE</div>
+    <nav>
+        <a href="index.html#inicio">Inicio</a>
+        <a href="index.html#catalogo">Catálogo</a>
+        <a href="index.html#envios">Envíos</a>
+        <a href="index.html#contacto">Contacto</a>
+    </nav>
+</header>
+
+<section id="pedido">
+    <h2>Pre-Pedido</h2>
+
+    <form action="https://formsubmit.co/brayantio0113@gmail.com" method="POST">
+
+        <input type="hidden" name="_captcha" value="false">
+
+        <label>Producto</label>
+        <select name="Producto" id="productoSelect" required>
+            <option value="">Seleccionar</option>
+            <option>Nombre del Producto</option>
+            <option>Otro Producto</option>
+        </select>
+
+        <label>Nombre completo</label>
+        <input type="text" name="Nombre" required>
+
+        <label>Número de teléfono</label>
+        <input type="tel" name="Telefono" required>
+
+        <label>Cantidad</label>
+        <input type="number" name="Cantidad" required>
+
+        <label>Dirección</label>
+        <input type="text" name="Direccion" required>
+
+        <label>Notas adicionales</label>
+        <textarea name="Notas"></textarea>
+
+        <button type="submit" class="btn verde">Enviar Pre-Pedido</button>
+    </form>
+
+    <br><br>
+
+    <a href="https://wa.me/NUMEROAQUI?text=Hola%2C%20realic%C3%A9%20un%20pre-pedido%20desde%20la%20web%20y%20quiero%20confirmar%20disponibilidad."
+        class="btn verde">
+        Confirmar por WhatsApp
+    </a>
+</section>
+
+<script>
+    // Código para preseleccionar el producto usando solo HTML: se basa en el parámetro GET en URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const producto = urlParams.get('producto');
+    if(producto) {
+        const select = document.getElementById('productoSelect');
+        for(let i=0;i<select.options.length;i++){
+            if(select.options[i].value === producto){
+                select.options[i].selected = true;
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
