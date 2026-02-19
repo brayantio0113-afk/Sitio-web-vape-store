@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pre-Pedido - VAPE STORE</title>
+<title>Pre-Pedido - Nombre de tu Tienda</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header>
-    <div class="logo"><img src="logo.jpg" width="20em" class="logo"> | VAPE STORE</div>
+    <div class="logo">LOGO | NOMBRE DE TU TIENDA</div>
     <nav>
         <a href="index.html#inicio">Inicio</a>
-        <a href="index.html#catalogo">Catálogo</a>
+        <a href="index.html#categorias">Catálogo</a>
         <a href="index.html#envios">Envíos</a>
         <a href="index.html#contacto">Contacto</a>
     </nav>
@@ -21,16 +21,13 @@
 <section id="pedido">
     <h2>Pre-Pedido</h2>
 
-    <form action="https://formsubmit.co/brayantio0113@gmail.com" method="POST">
-
+    <form action="https://formsubmit.co/TUCORREO@gmail.com" method="POST">
         <input type="hidden" name="_captcha" value="false">
 
-        <label>Producto</label>
-        <select name="Producto" id="productoSelect" required>
-            <option value="">Seleccionar</option>
-            <option>Nombre del Producto</option>
-            <option>Otro Producto</option>
-        </select>
+        <!-- Producto fijo enviado al correo -->
+        <input type="hidden" name="Producto" id="productoInput" value="">
+
+        <p>Producto seleccionado: <strong id="productoNombre"></strong></p>
 
         <label>Nombre completo</label>
         <input type="text" name="Nombre" required>
@@ -52,24 +49,26 @@
 
     <br><br>
 
-    <a href="https://wa.me/NUMEROAQUI?text=Hola%2C%20realic%C3%A9%20un%20pre-pedido%20desde%20la%20web%20y%20quiero%20confirmar%20disponibilidad."
-        class="btn verde">
-        Confirmar por WhatsApp
-    </a>
+    <a href="#" id="whatsappBtn" class="btn verde">Confirmar por WhatsApp</a>
 </section>
 
 <script>
-    // Código para preseleccionar el producto usando solo HTML: se basa en el parámetro GET en URL
+// Tomamos el producto desde la URL
+(function() {
     const urlParams = new URLSearchParams(window.location.search);
     const producto = urlParams.get('producto');
-    if(producto) {
-        const select = document.getElementById('productoSelect');
-        for(let i=0;i<select.options.length;i++){
-            if(select.options[i].value === producto){
-                select.options[i].selected = true;
-            }
-        }
+
+    if(producto){
+        // Mostramos el nombre visible
+        document.getElementById('productoNombre').textContent = producto;
+        // Guardamos en el input oculto
+        document.getElementById('productoInput').value = producto;
+
+        // Creamos enlace de WhatsApp con mensaje automático
+        const mensaje = `Hola, realicé un pre-pedido desde la web del producto ${encodeURIComponent(producto)}. Quisiera confirmar disponibilidad y coordinar entrega.`;
+        document.getElementById('whatsappBtn').href = `https://wa.me/NUMEROAQUI?text=${mensaje}`;
     }
+})();
 </script>
 
 </body>
